@@ -1,0 +1,56 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:4173:4173"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 4173
+      GROK_MODE: demo
+      READ_ONLY_DEMO: "0"
+      DATABASE_URL: postgres://relay:relay@postgres:5432/relay
+      XAI_API_KEY: ""
+      XAI_MODEL: grok-4.7
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:4173/api/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+      start_period: 20s
+
+  worker:
+    build: .
+    command: npm run worker
+    environment:
+      GROK_MODE: demo
+      DATABASE_URL: postgres://relay:relay@postgres:5432/relay
+      XAI_API_KEY: ""
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: relay
+      POSTGRES_PASSWORD: relay
+      POSTGRES_DB: relay
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U relay -d relay"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:

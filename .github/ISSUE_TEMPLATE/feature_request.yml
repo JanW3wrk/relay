@@ -1,0 +1,19 @@
+name: Feature request
+description: A change to the lead finder, the autoresponder, or an adapter.
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Who hits this, and what they are trying to do.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: How Relay should behave. Mention if it needs a new Grok tool or a new adapter.
+    validations:
+      required: true
