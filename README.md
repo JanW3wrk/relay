@@ -3,7 +3,28 @@
 [![test](https://github.com/JanW3wrk/relay/actions/workflows/ci.yml/badge.svg)](https://github.com/JanW3wrk/relay/actions/workflows/ci.yml)
 [![Built on Grok](https://img.shields.io/badge/Built%20on-Grok-111111)](https://docs.x.ai/developers/models)
 
-An AI SDR that finds the right companies, writes the first note, and turns the reply into a booked call. Powered by Grok.
+**An approval-gated outbound SDR built on Grok. It finds companies with `web_search` and `x_search`, writes the first note, and nothing is sent until a person approves it.**
+
+[![Watch the 87 second narrated walkthrough](docs/relay-demo-poster.png)](docs/relay-demo-narrated.mp4)
+
+- **Live demo (read-only):** https://janw3wrk.github.io/relay/ (a static snapshot of the dashboard with fictional data: no server, no keys, and nothing can be sent or changed).
+- **Narrated walkthrough (87 seconds):** [docs/relay-demo-narrated.mp4](docs/relay-demo-narrated.mp4), also attached to the [v1.1.0 release](https://github.com/JanW3wrk/relay/releases/tag/v1.1.0). Real screen footage of Relay running locally in demo mode.
+- **Run it yourself:** `npm install && npm run demo && npm start`, then open http://127.0.0.1:4173. No key needed.
+
+| Wired | Not wired yet |
+| --- | --- |
+| Lead finder: Grok `web_search` and `x_search` tool calls, scoring, buyer pick, suppression, queue | Gmail send (a client exists, nothing calls it) |
+| Reply desk: strict tool calls to classify a reply, draft the answer, and hold a slot | Google Calendar, Cal.com and Calendly (held slots use the built-in demo calendar) |
+| Approval inbox: edit, approve, reject, audit log, hourly send limit, do-not-contact list | Smartlead campaign push (reply webhook only) |
+| SMTP send of approved drafts, IMAP bounce detection, Smartlead and source reply webhooks, CSV import | The Signals page is a hard-coded demo fixture |
+| SQLite or Postgres, worker, Docker, Railway, Fly, Render configs | SSO (OIDC and SAML), HubSpot and Salesforce, retention days, daily send limit |
+
+What is true today:
+
+- 71 tests pass (`npm test`), and CI is green.
+- `npm audit` reports 0 vulnerabilities.
+- Sends are approval-gated: the default is human approval, auto mode is opt-in per category, and unsubscribes are never pitched again.
+- Demo mode uses fictional data and replays recorded Grok turns. Live mode runs the same code with `XAI_API_KEY`, but this repo claims no usage numbers and no live API measurements.
 
 ![Demo walkthrough](docs/relay-demo.gif)
 

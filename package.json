@@ -16,6 +16,7 @@
     "start": "tsx src/cli.ts serve",
     "worker": "tsx src/cli.ts worker",
     "eval": "tsx src/cli.ts eval",
+    "demo:site": "tsx scripts/build-demo-site.ts site",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
