@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- README top: one-line pitch, a narrated 87 second walkthrough, a read-only demo link, a wired and not wired list, and the facts that hold today.
+- `scripts/build-demo-site.ts` builds a static, read-only snapshot of the demo UI. A GitHub Actions workflow publishes it to GitHub Pages. The page has no server behind it, and every write gets the same 403 the read-only server returns.
+
 ## 1.1.0 (2026-12-09)
 
 Security and honesty fixes for the 1.1.0 release.

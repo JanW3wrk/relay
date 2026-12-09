@@ -36,3 +36,7 @@ For a public read-only demo, set `READ_ONLY_DEMO=1`, leave `XAI_API_KEY` empty, 
 ## Health
 
 `GET /api/health` returns `{ ok, mode, model, readOnly, db }`.
+
+## GitHub Pages demo
+
+`npm run demo:site` (or `npx tsx scripts/build-demo-site.ts site`) boots the app in read-only demo mode, copies the pages it serves into `site/`, and rewrites asset paths to be relative. `.github/workflows/pages.yml` publishes that folder. The page has no server, no keys, and no network calls, and a small script makes every write return the same 403 as `READ_ONLY_DEMO=1`.
